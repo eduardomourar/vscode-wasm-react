@@ -1,0 +1,25 @@
+This project vendors and adapts components from several other projects.
+
+- VS Code for the Web, the `webshell` and `wasm-wasi-core` extensions
+  (packages/host-assets/vendor/): Copyright (c) Microsoft Corporation. MIT
+  License. See https://github.com/microsoft/vscode-wasm. Vendored as
+  prebuilt `dist/web` output and refreshed by tools/vendor-vscode-wasm.mjs;
+  not modified.
+
+- `coi-serviceworker.js` (packages/host-assets/coi-serviceworker.js):
+  originally from https://github.com/gzuidhof/coi-serviceworker, MIT
+  License. Injects Cross-Origin-Opener-Policy/Cross-Origin-Embedder-Policy
+  response headers at the service-worker layer, for static hosts (e.g.
+  GitHub Pages) that cannot set custom response headers themselves - without
+  which the SharedArrayBuffer-dependent parts of vscode-web's WASM runtime
+  cannot run.
+
+- `packages/host-assets/templates/index.html`: derived from Microsoft's
+  standard `vscode-web`/`@vscode/test-web` sample entry page (MIT License,
+  https://github.com/microsoft/vscode-wasm), with this project's own
+  relocatable-path templating and postMessage/BroadcastChannel relay added.
+
+- The VS Code web host bundle itself is never vendored into this repository;
+  `vscode-wasm-react-cli` downloads and caches it on demand via
+  `@vscode/test-web`'s own `downloadAndUnzipVSCode`, pinned to the commit in
+  `packages/cli/src/pinned-build.json`.

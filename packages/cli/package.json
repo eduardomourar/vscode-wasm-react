@@ -1,0 +1,28 @@
+{
+	"name": "vscode-wasm-react-cli",
+	"version": "0.0.1",
+	"private": true,
+	"description": "Builds a static, deployable vscode-wasm-react bundle, or resolves config shared with the dev-server helper.",
+	"author": "Eduardo Rodrigues <16357187+eduardomourar@users.noreply.github.com>",
+	"license": "MIT",
+	"type": "module",
+	"main": "./lib/index.js",
+	"types": "./lib/index.d.ts",
+	"bin": {
+		"vscode-wasm-react-build-host": "./bin/vscode-wasm-react-build-host.mjs"
+	},
+	"scripts": {
+		"build": "tsc -b",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"vscode-wasm-react-host-assets": "workspace:*",
+		"ext-bootstrap": "workspace:*",
+		"ext-memfs-bridge": "workspace:*",
+		"@vscode/test-web": "^0.0.81"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"typescript": "^5.7.0"
+	}
+}

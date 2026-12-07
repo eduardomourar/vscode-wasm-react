@@ -1,0 +1,12 @@
+{
+	"name": "vscode-wasm-react-host-assets",
+	"private": true,
+	"version": "0.0.1",
+	"description": "The static index.html template, coi-serviceworker.js, and vendored wasm-wasi-core/webshell builds that every vscode-wasm-react bundle is assembled from.",
+	"license": "MIT",
+	"files": [
+		"templates",
+		"coi-serviceworker.js",
+		"vendor"
+	]
+}

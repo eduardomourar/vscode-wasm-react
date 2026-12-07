@@ -1,0 +1,41 @@
+{
+	"name": "vscode-wasm-react",
+	"version": "0.0.1",
+	"private": true,
+	"description": "A configurable React component for embedding a browser-based VS Code (vscode-web) session running WASI/WASM command-line tools.",
+	"author": "Eduardo Rodrigues <16357187+eduardomourar@users.noreply.github.com>",
+	"license": "MIT",
+	"type": "module",
+	"main": "./lib/index.js",
+	"types": "./lib/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./lib/index.d.ts",
+			"default": "./lib/index.js"
+		},
+		"./dev-server": {
+			"types": "./lib/dev-server.d.ts",
+			"default": "./lib/dev-server.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc -b",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"vscode-wasm-react-protocol": "workspace:*",
+		"vscode-wasm-react-cli": "workspace:*",
+		"vscode-wasm-react-host-assets": "workspace:*",
+		"ext-bootstrap": "workspace:*",
+		"ext-memfs-bridge": "workspace:*",
+		"@vscode/test-web": "^0.0.81"
+	},
+	"peerDependencies": {
+		"react": ">=18"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"@types/react": "^18.0.0",
+		"typescript": "^5.7.0"
+	}
+}

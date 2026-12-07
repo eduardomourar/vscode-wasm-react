@@ -1,0 +1,7 @@
+packages:
+  - 'packages/*'
+  - 'packages/extensions/*'
+  - 'examples/*'
+  - 'e2e'
+allowBuilds:
+  '@playwright/browser-chromium': false

@@ -1,0 +1,19 @@
+node_modules/
+dist/
+lib/
+*.tsbuildinfo
+.DS_Store
+
+# Vendored extension builds are dist/ output too, but tools/vendor-vscode-wasm.mjs
+# commits them on purpose - see packages/host-assets/vendor/README.md.
+!packages/host-assets/vendor/*/dist/
+!packages/host-assets/vendor/*/dist/web/
+!packages/host-assets/vendor/*/dist/web/*
+
+# Downloaded/cached VS Code web builds - fetched on demand, never committed.
+.vscode-web-cache/
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/

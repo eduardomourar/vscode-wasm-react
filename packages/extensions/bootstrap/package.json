@@ -1,0 +1,15 @@
+{
+	"name": "ext-bootstrap",
+	"private": true,
+	"publisher": "vscode-wasm-react",
+	"version": "0.0.1",
+	"description": "Hides VS Code chrome and auto-opens a Web Shell terminal on startup.",
+	"author": "Eduardo Rodrigues <16357187+eduardomourar@users.noreply.github.com>",
+	"engines": {
+		"vscode": "^1.88.0"
+	},
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"browser": "./extension.js"
+}

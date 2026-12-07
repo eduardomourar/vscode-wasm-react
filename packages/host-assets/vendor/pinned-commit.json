@@ -1,0 +1,9 @@
+{
+	"repo": "git@github.com:eduardomourar/vscode-wasm.git",
+	"commit": "5a4a083d009b357813f52b81ba8231046c31e1dd",
+	"extensions": {
+		"wasm-wasi-core": "1.0.4",
+		"webshell": "0.13.0"
+	},
+	"vendoredAt": "2026-12-07T21:33:19.113Z"
+}

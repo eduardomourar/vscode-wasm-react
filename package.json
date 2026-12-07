@@ -1,0 +1,22 @@
+{
+	"name": "vscode-wasm-react-workspace",
+	"private": true,
+	"description": "A configurable React component for embedding a browser-based VS Code (vscode-web) session running WASI/WASM command-line tools.",
+	"author": "Eduardo Rodrigues <16357187+eduardomourar@users.noreply.github.com>",
+	"license": "MIT",
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"build": "pnpm -r run build",
+		"lint": "pnpm -r run lint",
+		"typecheck": "pnpm -r run typecheck",
+		"test": "pnpm -r run test",
+		"vendor:vscode-wasm": "node tools/vendor-vscode-wasm.mjs"
+	},
+	"pnpm": {
+		"ignoredBuiltDependencies": [
+			"@playwright/browser-chromium"
+		]
+	}
+}
