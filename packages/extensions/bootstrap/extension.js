@@ -7,6 +7,7 @@ const vscode = require('vscode');
 const LIVE_SETTINGS = [
 	['window.menuBarVisibility', 'hidden'],
 	['workbench.startupEditor', 'none'],
+	['terminal.integrated.initialHint', false],
 ];
 
 // Settings that only take effect after a reload in this build - but the
