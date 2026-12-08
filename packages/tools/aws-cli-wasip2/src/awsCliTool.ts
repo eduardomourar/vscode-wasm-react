@@ -18,8 +18,28 @@ const TMP_MOUNT_POINT = '/tmp';
 /** `clap::Parser::parse()` skips the first argument as the binary name, same as a real argv[0]. */
 const PROGRAM_NAME = 'aws';
 
-/** Subcommands that never reach an AWS API, so they don't need the emulator or credentials wired up. */
-const LOCAL_COMMANDS = new Set(['', 'help', '--help', '-h', '--version']);
+const AWS_CLI_VERSION = 'aws-cli-wasm 0.0.1';
+
+/**
+ * Every AWS service is transpiled into its own component/directory (see
+ * wasm-web-shell's `packages/wasi-engine/build.rs`), so only the invoked
+ * service's component is fetched. `s3api` shares the `s3` component (one
+ * SDK client). Keep in sync with `SERVICES` in wasm-web-shell's
+ * `www/aws-cli/src/index-browser.ts` and `wasi-engine/src/main.rs`.
+ */
+const SERVICES = new Set([
+	'apigatewayv2', 'athena', 'cloudfront', 'cloudtrail', 'cloudwatch', 'cognito-idp',
+	'configservice', 'dynamodb', 'ec2', 'ecs', 'efs', 'eks', 'elasticache', 'elbv2',
+	'events', 'glacier', 'iam', 'kms', 'lambda', 'logs', 'rds', 'redshift', 'route53',
+	's3', 'secretsmanager', 'sns', 'sqs', 'ssm', 'sts',
+]);
+
+const topLevelHelp = (): string =>
+	'A WebAssembly-compiled AWS CLI.\n\n' +
+	'Usage: aws [OPTIONS] <SERVICE> <SUBCOMMAND>...\n\n' +
+	`Services:\n  ${[...SERVICES].join(', ')}, s3api\n\n` +
+	"Run `aws <service> --help` for that service's subcommands.\n\n" +
+	'Options:\n  -V, --version  Print version\n  -h, --help     Print help';
 
 interface AwsCliExports {
 	run: {
@@ -32,14 +52,14 @@ interface AwsCliExports {
 
 /**
  * Static credentials and region satisfying the component's
- * `component:aws-cli/providers` import - built in Rust so the AWS SDK can
- * fetch them without going through `wasi:cli/environment`.
+ * `component:providers-adapter/providers` import - built in Rust so the AWS
+ * SDK can fetch them without going through `wasi:cli/environment`.
  *
  * The native `providers-adapter` component (composed in for non-browser
  * builds) reads these from the process environment instead, but the
- * browser/jco transpile leaves `component:aws-cli/providers` as a plain
- * host-satisfied import - see `wasm-web-shell`'s `www/src/aws-providers.ts`
- * for the equivalent in its own browser demo.
+ * browser/jco transpile leaves `component:providers-adapter/providers` as a
+ * plain host-satisfied import - see `wasm-web-shell`'s
+ * `www/src/aws-providers.ts` for the equivalent in its own browser demo.
  */
 const EMULATOR_PROVIDERS = {
 	provideCredentials: () => ({ accessKeyId: 'test', secretAccessKey: 'test' }),
@@ -50,18 +70,20 @@ const EMULATOR_PROVIDERS = {
  * Runs the AWS CLI as a wasip2 component through
  * `@vscode/wasm-wasi/v2`'s generic Preview 2 runner.
  *
- * Unlike the CDK component (one export per subcommand), this component only
- * implements the standard `wasi:cli/command` world - a single `run.run()`
- * export that parses `argv` itself via `clap`, the same shape Webshell's
- * busybox-style coreutils component uses. There is no per-subcommand
- * discovery to do here; every real subcommand (`s3`, `lambda`, `ec2`, ...)
- * goes through the AWS SDK and therefore needs the emulator wired up.
+ * Unlike the CDK component (one export per subcommand), each AWS service
+ * is its own component implementing the standard `wasi:cli/command` world -
+ * a single `run.run()` export that parses `argv` itself via `clap`, the
+ * same shape Webshell's busybox-style coreutils component uses. There is no
+ * component for the top-level `aws` invocation itself (`--help`/`--version`/
+ * bare `aws`), so those are handled directly instead of loading a component -
+ * see wasm-web-shell's `www/src/aws-command.ts` for the equivalent in its
+ * own browser demo.
  */
 export class AwsCliTool {
 
 	private readonly context: ExtensionContext;
 	private readonly emulator: AwsEmulatorApi;
-	private component: Promise<Preview2ComponentFactory<Record<string, unknown>, AwsCliExports>> | undefined;
+	private readonly components = new Map<string, Promise<Preview2ComponentFactory<Record<string, unknown>, AwsCliExports>>>();
 
 	constructor(context: ExtensionContext, emulator: AwsEmulatorApi) {
 		this.context = context;
@@ -74,27 +96,47 @@ export class AwsCliTool {
 		});
 	}
 
-	private async getComponent(): Promise<Preview2ComponentFactory<Record<string, unknown>, AwsCliExports>> {
-		if (this.component === undefined) {
-			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'aws-cli-preview2', 'aws.js');
+	private getComponent(dir: string): Promise<Preview2ComponentFactory<Record<string, unknown>, AwsCliExports>> {
+		let component = this.components.get(dir);
+		if (component === undefined) {
+			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'aws-cli-preview2', dir, 'aws.js');
 			// A template, not a literal. This avoids tsc requiring the
 			// generated module (gitignored, built on demand - see
 			// bin/build-aws-cli-preview2.sh) to exist just to typecheck this file.
-			this.component = import(`${uri.toString()}`);
+			component = import(`${uri.toString()}`);
+			this.components.set(dir, component);
 		}
-		return this.component;
+		return component;
 	}
 
-	private getCoreModuleLoader(): CoreModuleLoader {
+	private getCoreModuleLoader(dir: string): CoreModuleLoader {
 		const extensionUri = this.context.extensionUri;
 		// This playground extension only ever runs under @vscode/test-web
 		// (no desktop target), so there's no need for webshell's RAL
 		// abstraction here - streaming compile from a fetch is always right.
-		return (name: string) => WebAssembly.compileStreaming(fetch(Uri.joinPath(extensionUri, 'wasm', 'aws-cli-preview2', name).toString()));
+		// Every service's core module is named identically, so the fetch
+		// must stay anchored to this service's own directory.
+		return (name: string) => WebAssembly.compileStreaming(fetch(Uri.joinPath(extensionUri, 'wasm', 'aws-cli-preview2', dir, name).toString()));
 	}
 
 	private async execute(args: string[], stdio: Stdio): Promise<number> {
-		const subcommand = args[0] ?? '';
+		const service = args[0];
+
+		if (service === undefined || service === 'help' || service === '--help' || service === '-h') {
+			writeTo(stdio, 'out')(new TextEncoder().encode(`${topLevelHelp()}\n`));
+			return 0;
+		}
+		if (service === '--version' || service === '-V') {
+			writeTo(stdio, 'out')(new TextEncoder().encode(`${AWS_CLI_VERSION}\n`));
+			return 0;
+		}
+
+		const dir = service === 's3api' ? 's3' : service;
+		if (!SERVICES.has(dir)) {
+			writeTo(stdio, 'err')(new TextEncoder().encode(`Unknown or missing AWS service: ${service}; expected one of: ${[...SERVICES].join(', ')}\n`));
+			return 1;
+		}
+
 		const wasm2 = await Wasm2.load();
 
 		// The AWS CLI needs scratch space at /tmp (e.g. for file operands used
@@ -109,19 +151,16 @@ export class AwsCliTool {
 			preopens[WORKSPACE_MOUNT_POINT] = await wasm2.preview3.loadDirectoryCapability(wasm2.createVSCodeDirectoryHandle(workspaceFolder.uri));
 		}
 
-		const component = await this.getComponent();
-		const needsEmulator = !LOCAL_COMMANDS.has(subcommand);
-		if (needsEmulator) {
-			await this.emulator.loadEmulator();
-		}
+		const component = await this.getComponent(dir);
+		await this.emulator.loadEmulator();
 		return wasm2.preview3.runPreview2Component(
 			component,
-			this.getCoreModuleLoader(),
+			this.getCoreModuleLoader(dir),
 			async () => {
 				const scope = await wasm2.preview3.createPreview2ImportScope({
 					cli: {
 						arguments: [PROGRAM_NAME, ...args],
-						environment: needsEmulator ? { AWS_ENDPOINT_URL: this.emulator.EMULATOR_ENDPOINT } : {},
+						environment: { AWS_ENDPOINT_URL: this.emulator.EMULATOR_ENDPOINT },
 						initialCwd: WORKSPACE_MOUNT_POINT,
 						stdin: { blockingRead: () => new Uint8Array() },
 						stdout: { write: writeTo(stdio, 'out') },
@@ -136,7 +175,7 @@ export class AwsCliTool {
 					...scope,
 					imports: {
 						...scope.imports,
-						'component:aws-cli/providers': EMULATOR_PROVIDERS
+						'component:providers-adapter/providers': EMULATOR_PROVIDERS
 					}
 				};
 			},
