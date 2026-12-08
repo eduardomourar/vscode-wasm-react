@@ -1,0 +1,11 @@
+{
+	"name": "dev-server-demo",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "node ./serve.mjs"
+	},
+	"devDependencies": {
+		"vscode-wasm-react": "workspace:*"
+	}
+}
