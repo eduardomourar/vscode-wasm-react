@@ -16,6 +16,8 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
+		"@vscode/wasm-wasi-core": "npm:@eduardomourar/vscode-wasm-wasi-core@1.0.4-pre.2",
+		"@vscode/webshell": "npm:@eduardomourar/vscode-webshell@0.13.0-pre.2",
 		"vscode-wasm-react-host-assets": "workspace:*",
 		"ext-bootstrap": "workspace:*",
 		"ext-memfs-bridge": "workspace:*",

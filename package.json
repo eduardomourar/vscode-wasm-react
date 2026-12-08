@@ -11,8 +11,7 @@
 		"build": "pnpm -r run build",
 		"lint": "pnpm -r run lint",
 		"typecheck": "pnpm -r run typecheck",
-		"test": "pnpm -r run test",
-		"vendor:vscode-wasm": "node tools/vendor-vscode-wasm.mjs"
+		"test": "pnpm -r run test"
 	},
 	"pnpm": {
 		"ignoredBuiltDependencies": [

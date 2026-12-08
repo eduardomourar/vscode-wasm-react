@@ -1,10 +1,18 @@
 This project vendors and adapts components from several other projects.
 
-- VS Code for the Web, the `webshell` and `wasm-wasi-core` extensions
-  (packages/host-assets/vendor/): Copyright (c) Microsoft Corporation. MIT
-  License. See https://github.com/microsoft/vscode-wasm. Vendored as
-  prebuilt `dist/web` output and refreshed by tools/vendor-vscode-wasm.mjs;
-  not modified.
+- VS Code for the Web, the `webshell` and `wasm-wasi-core` extensions, and
+  the `@vscode/wasm-wasi` API facade: Copyright (c) Microsoft Corporation.
+  MIT License. See https://github.com/microsoft/vscode-wasm. Installed as
+  npm dependencies under the `@vscode/webshell`, `@vscode/wasm-wasi-core`,
+  and `@vscode/wasm-wasi` names (aliased via the `npm:` specifier to
+  `@eduardomourar/vscode-webshell`, `@eduardomourar/vscode-wasm-wasi-core`,
+  `@eduardomourar/vscode-wasm-wasi`) - unofficial prerelease rebuilds
+  published from https://github.com/eduardomourar/vscode-wasm (a fork of
+  microsoft/vscode-wasm), not affiliated with or endorsed by Microsoft. The
+  alias keeps every import site written against the real `@vscode/*` names
+  this project expects to use once Microsoft publishes official
+  equivalents - swapping back will only mean changing each package.json's
+  dependency value, not any source import.
 
 - `coi-serviceworker.js` (packages/host-assets/coi-serviceworker.js):
   originally from https://github.com/gzuidhof/coi-serviceworker, MIT

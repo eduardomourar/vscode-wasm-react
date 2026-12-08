@@ -1,0 +1,35 @@
+{
+	"name": "terraconstructs-wasip2",
+	"private": true,
+	"publisher": "playground",
+	"version": "0.0.1",
+	"description": "The `cdktn` Web Shell command: runs TerraConstructs' fixed demo stack, or a real app's own synth/deploy/diff/destroy, driving the real `tofu`/`tsc`/`esbuild` components directly via extensionDependencies.",
+	"engines": {
+		"vscode": "^1.88.0"
+	},
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"extensionDependencies": [
+		"ms-vscode.webshell",
+		"playground.opentofu-wasip3",
+		"playground.typescript-wasip1",
+		"playground.esbuild-wasip1"
+	],
+	"browser": "./dist/extension.js",
+	"scripts": {
+		"compile": "tsc -b tsconfig.json",
+		"esbuild": "node ./bin/esbuild.js",
+		"build": "npm run compile && npm run esbuild",
+		"build:terraconstructs": "bash ./bin/build-terraconstructs-preview2.sh"
+	},
+	"dependencies": {
+		"@vscode/wasm-wasi": "npm:@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2",
+		"@vscode/webshell": "npm:@eduardomourar/vscode-webshell@0.13.0-pre.2"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"esbuild": "^0.28.2",
+		"typescript": "^5.7.0"
+	}
+}

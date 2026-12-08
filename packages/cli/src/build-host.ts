@@ -46,11 +46,10 @@ function extensionManifestEntries(count: number): string {
  */
 export async function buildHost(options: BuildHostOptions): Promise<void> {
 	const assetsDir = hostAssetsDir();
-	const vendorDir = path.join(assetsDir, 'vendor');
 
 	const extensionDirs = [
-		path.join(vendorDir, 'wasm-wasi-core'),
-		path.join(vendorDir, 'webshell'),
+		await resolveExtension('@vscode/wasm-wasi-core/extension'),
+		await resolveExtension('@vscode/webshell/extension'),
 		...(await Promise.all((options.extensions ?? []).map(resolveExtension))),
 		path.dirname(require.resolve('ext-bootstrap/package.json')),
 		path.dirname(require.resolve('ext-memfs-bridge/package.json'))

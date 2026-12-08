@@ -48,12 +48,10 @@ export interface DevServerHandle {
 
 export async function runDevServer(options: RunDevServerOptions): Promise<DevServerHandle> {
 	const testWeb = require('@vscode/test-web/out/server/main.js');
-	const hostAssets = require.resolve('vscode-wasm-react-host-assets/package.json');
-	const vendorDir = path.join(path.dirname(hostAssets), 'vendor');
 
 	const extensionPaths = [
-		path.join(vendorDir, 'wasm-wasi-core'),
-		path.join(vendorDir, 'webshell'),
+		await resolveExtension('@vscode/wasm-wasi-core/extension'),
+		await resolveExtension('@vscode/webshell/extension'),
 		...(await Promise.all(options.extensions.map(resolveExtension))),
 		require.resolve('ext-bootstrap/package.json').replace(/\/package\.json$/, ''),
 		require.resolve('ext-memfs-bridge/package.json').replace(/\/package\.json$/, '')
