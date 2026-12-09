@@ -68,7 +68,7 @@ export class TscTool {
 
 	private async getModule(wasm: Wasm): Promise<WebAssembly.Module> {
 		if (this.module === undefined) {
-			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'typescript-preview1', 'tsc.wasm');
+			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'typescript-wasip1', 'tsc.wasm');
 			this.module = wasm.compile(uri);
 		}
 		return this.module;

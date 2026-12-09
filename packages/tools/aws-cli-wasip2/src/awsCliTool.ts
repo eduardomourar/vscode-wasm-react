@@ -99,10 +99,10 @@ export class AwsCliTool {
 	private getComponent(dir: string): Promise<Preview2ComponentFactory<Record<string, unknown>, AwsCliExports>> {
 		let component = this.components.get(dir);
 		if (component === undefined) {
-			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'aws-cli-preview2', dir, 'aws.js');
+			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'aws-cli-wasip2', dir, 'aws.js');
 			// A template, not a literal. This avoids tsc requiring the
 			// generated module (gitignored, built on demand - see
-			// bin/build-aws-cli-preview2.sh) to exist just to typecheck this file.
+			// bin/build-aws-cli-wasip2.sh) to exist just to typecheck this file.
 			component = import(`${uri.toString()}`);
 			this.components.set(dir, component);
 		}
@@ -116,7 +116,7 @@ export class AwsCliTool {
 		// abstraction here - streaming compile from a fetch is always right.
 		// Every service's core module is named identically, so the fetch
 		// must stay anchored to this service's own directory.
-		return (name: string) => WebAssembly.compileStreaming(fetch(Uri.joinPath(extensionUri, 'wasm', 'aws-cli-preview2', dir, name).toString()));
+		return (name: string) => WebAssembly.compileStreaming(fetch(Uri.joinPath(extensionUri, 'wasm', 'aws-cli-wasip2', dir, name).toString()));
 	}
 
 	private async execute(args: string[], stdio: Stdio): Promise<number> {

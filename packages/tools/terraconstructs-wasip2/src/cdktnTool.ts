@@ -64,10 +64,6 @@ const HELP_ALIASES = new Set(['help', '--help', '-h', '']);
 const HELP_TEXT = [
 	'cdktn - TerraConstructs playground tool',
 	'',
-	'Synthesizes a fixed demo stack (one AwsStack with one storage.Bucket)',
-	'and, for deploy/diff/destroy, runs it through the real `tofu` component',
-	'instead of the TerraConstructs component\'s own built-in SigV4 shortcut.',
-	'',
 	`  synth         Write the synthesized OpenTofu/Terraform JSON to ${OUT_DIR}/${STACKS_DIR}/<stack>/${SYNTH_FILE_NAME}`,
 	'  deploy        synth, then `tofu init` + `tofu apply -auto-approve`',
 	'  diff          synth, then `tofu init` + `tofu plan`',
@@ -164,7 +160,7 @@ function resolveExportName(exports: CdktnExports, subcommand: string): ZeroArgEx
  * Runs TerraConstructs's fixed demo stack (one `AwsStack` with one
  * `storage.Bucket` - see `terraconstructs-base/tools/wasi/src/synth.mjs`),
  * compiled as a wasip2 component via componentize-js (bin/build-
- * terraconstructs-preview2.sh transpiles the already-built
+ * terraconstructs-wasip2.sh transpiles the already-built
  * `dist/terraconstructs.wasm`). Same host as the aws-cli/cdk components
  * (plain WASI 0.2.12 throughout, no custom imports) - `runPreview2Component`/
  * `createPreview2ImportScope`.
@@ -213,10 +209,10 @@ export class CdktnTool {
 
 	private async getComponent(): Promise<Preview2ComponentFactory<Record<string, unknown>, CdktnExports>> {
 		if (this.component === undefined) {
-			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'terraconstructs-preview2', 'terraconstructs.js');
+			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'terraconstructs-wasip2', 'terraconstructs.js');
 			// A template, not a literal. This avoids tsc requiring the
 			// generated module (gitignored, vendored on demand - see
-			// bin/build-terraconstructs-preview2.sh) to exist just to
+			// bin/build-terraconstructs-wasip2.sh) to exist just to
 			// typecheck this file.
 			this.component = import(`${uri.toString()}`);
 		}
@@ -225,7 +221,7 @@ export class CdktnTool {
 
 	private getCoreModuleLoader(): CoreModuleLoader {
 		const extensionUri = this.context.extensionUri;
-		return (name: string) => WebAssembly.compileStreaming(fetch(Uri.joinPath(extensionUri, 'wasm', 'terraconstructs-preview2', name).toString()));
+		return (name: string) => WebAssembly.compileStreaming(fetch(Uri.joinPath(extensionUri, 'wasm', 'terraconstructs-wasip2', name).toString()));
 	}
 
 	/**

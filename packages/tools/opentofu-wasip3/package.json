@@ -2,7 +2,7 @@
 	"name": "opentofu-wasip3",
 	"private": true,
 	"publisher": "playground",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "The `tofu` Web Shell command: runs the real OpenTofu CLI as a WASI Preview 3 component. Exports its `run()` for `playground.terraconstructs-wasip2` to drive directly.",
 	"engines": {
 		"vscode": "^1.88.0"
@@ -19,7 +19,7 @@
 		"compile": "tsc -b tsconfig.json",
 		"esbuild": "node ./bin/esbuild.js",
 		"build": "npm run compile && npm run esbuild",
-		"build:tofu": "bash ./bin/build-tofu-preview3.sh"
+		"build:tofu": "bash ./bin/build-opentofu-wasip3.sh"
 	},
 	"dependencies": {
 		"@vscode/wasm-wasi": "npm:@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2",

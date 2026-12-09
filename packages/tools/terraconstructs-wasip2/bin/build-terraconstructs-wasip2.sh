@@ -2,7 +2,7 @@
 # Transpiles the already-built TerraConstructs wasip2 component
 # (terraconstructs-base/tools/wasi/dist/terraconstructs.wasm - see that
 # project's README for how it's built with componentize-js) into
-# wasm/terraconstructs-preview2, gitignored like the other components'
+# wasm/terraconstructs-wasip2, gitignored like the other components'
 # build output: a build artifact, not source.
 #
 # Unlike aws-cdk's own tools/@aws-cdk/wasi, this component ships no
@@ -13,10 +13,10 @@
 # `createPreview2ImportScope` host as the aws-cli/cdk components.
 set -euo pipefail
 
-SOURCE="${TERRACONSTRUCTS_WASM:-../../../../terraconstructs-base/tools/wasi/dist/terraconstructs.wasm}"
+SOURCE="${TERRACONSTRUCTS_WASIP2:-../../../../terraconstructs-base/tools/wasi/dist/terraconstructs.wasm}"
 
 cd "$(dirname "$0")/.."
-rm -rf wasm/terraconstructs-preview2
+rm -rf wasm/terraconstructs-wasip2
 
 npx --yes @bytecodealliance/jco@latest transpile \
 	"$SOURCE" \
@@ -36,4 +36,4 @@ npx --yes @bytecodealliance/jco@latest transpile \
 	--instantiation async \
 	--bindgen-enable-wasm-exnref \
 	--quiet \
-	-o wasm/terraconstructs-preview2
+	-o wasm/terraconstructs-wasip2

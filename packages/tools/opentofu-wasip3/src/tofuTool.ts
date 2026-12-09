@@ -38,7 +38,7 @@ function emulatorEnvironment(emulatorEndpoint: string): Record<string, string> {
  * Runs the real OpenTofu CLI, compiled as a genuine WASI Preview 3
  * component (`componentize-go`, not `wasip1` core module - see
  * `opentofu/agents/wasip3-component-real-tofu.md` for how it was built;
- * bin/build-tofu-preview3.sh just vendors the already-built artifact,
+ * bin/build-opentofu-wasip3.sh just vendors the already-built artifact,
  * since rebuilding it needs a non-upstream patched Go toolchain).
  *
  * `plan`/`apply`/`destroy`/`refresh`/`import` are the only subcommands
@@ -108,10 +108,10 @@ export class TofuTool {
 
 	private async getComponent(): Promise<Preview3ComponentFactory<Record<string, unknown>>> {
 		if (this.component === undefined) {
-			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'tofu-preview3', 'tofu.js');
+			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'opentofu-wasip3', 'tofu.js');
 			// A template, not a literal. This avoids tsc requiring the
 			// generated module (gitignored, vendored on demand - see
-			// bin/build-tofu-preview3.sh) to exist just to typecheck this file.
+			// bin/build-opentofu-wasip3.sh) to exist just to typecheck this file.
 			this.component = import(`${uri.toString()}`);
 		}
 		return this.component;
@@ -119,7 +119,7 @@ export class TofuTool {
 
 	private getCoreModuleLoader(): CoreModuleLoader {
 		const extensionUri = this.context.extensionUri;
-		return (name: string) => WebAssembly.compileStreaming(fetch(Uri.joinPath(extensionUri, 'wasm', 'tofu-preview3', name).toString()));
+		return (name: string) => WebAssembly.compileStreaming(fetch(Uri.joinPath(extensionUri, 'wasm', 'opentofu-wasip3', name).toString()));
 	}
 
 	private async execute(args: string[], cwd: string, stdio: Stdio, rootFileSystem: RootFileSystem): Promise<number> {

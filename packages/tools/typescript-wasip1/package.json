@@ -2,7 +2,7 @@
 	"name": "typescript-wasip1",
 	"private": true,
 	"publisher": "playground",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "The `tsc` Web Shell command: runs Microsoft's experimental wasip1 build of the TypeScript compiler. Exports its `run()` for `playground.terraconstructs-wasip2` to drive directly.",
 	"engines": {
 		"vscode": "^1.88.0"

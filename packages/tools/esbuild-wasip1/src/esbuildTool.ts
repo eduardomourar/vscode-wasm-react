@@ -7,7 +7,7 @@ import { writeTo } from '@vscode/webshell/stdio';
 
 /**
  * Runs the official wasip1 build of esbuild (`esbuild.wasm`, from
- * `@esbuild/wasi-preview1` - see bin/build-esbuild-preview1.sh) as a plain
+ * `@esbuild/wasi-preview1` - see bin/build-esbuild-wasip1.sh) as a plain
  * WASI command - the same Go CLI entry point the native binary uses when
  * invoked with argv (confirmed directly: `--version`/`--bundle
  * --outfile=...` both work under `wasmtime run`), not the service-mode
@@ -70,7 +70,7 @@ export class EsbuildTool {
 
 	private async getModule(wasm: Wasm): Promise<WebAssembly.Module> {
 		if (this.module === undefined) {
-			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'esbuild-preview1', 'esbuild.wasm');
+			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'esbuild-wasip1', 'esbuild.wasm');
 			this.module = wasm.compile(uri);
 		}
 		return this.module;

@@ -2,7 +2,7 @@
 	"name": "aws-emulator-wasip3",
 	"private": true,
 	"publisher": "playground",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "The `emulator` Web Shell command (inspect CloudFormation stacks/S3 objects), plus the fetch-rerouting bridge to the in-browser AWS API emulator components that aws-cdk-wasip2, aws-cli-wasip2, and opentofu-wasip3 also depend on via extensionDependencies.",
 	"engines": {
 		"vscode": "^1.88.0"

@@ -3,7 +3,7 @@ const esbuild = require('esbuild');
 const fs = require('fs');
 const path = require('path');
 
-const webDir = path.resolve(process.env.EMULATOR_WEB_DIR ?? path.join(__dirname, '..', '..', '..', '..', '..', 'aws-emulator', 'core', 'embedded-console', 'web'));
+const webDir = path.resolve(process.env.AWS_EMULATOR_WEB_DIR ?? path.join(__dirname, '..', '..', '..', '..', '..', 'aws-emulator', 'core', 'embedded-console', 'web'));
 const outDir = path.resolve(__dirname, '..', 'emulator');
 
 /** @type esbuild.Plugin */

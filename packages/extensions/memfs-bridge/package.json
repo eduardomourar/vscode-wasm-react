@@ -2,7 +2,7 @@
 	"name": "ext-memfs-bridge",
 	"private": true,
 	"publisher": "vscode-wasm-react",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "In-memory workspace filesystem provider, with a runtime seed/open-file/ready relay to the embedding page.",
 	"author": "Eduardo Rodrigues <16357187+eduardomourar@users.noreply.github.com>",
 	"engines": {

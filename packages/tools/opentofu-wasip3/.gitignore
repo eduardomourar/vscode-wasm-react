@@ -1,4 +1,4 @@
 node_modules/
 lib/
 dist/
-wasm/tofu-preview3/
+wasm/opentofu-wasip3/

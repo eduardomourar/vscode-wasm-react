@@ -120,7 +120,7 @@ export class AwsCdkTool {
 
 	private async getComponent(): Promise<Preview2ComponentFactory<Record<string, unknown>, AwsCdkExports>> {
 		if (this.component === undefined) {
-			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'aws-cdk-preview2', 'aws-cdk.js');
+			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'aws-cdk-wasip2', 'aws-cdk.js');
 			// A template, not a literal. This avoids tsc requiring the
 			// generated module (gitignored, built on demand - see
 			// bin/build-cdk-preview2.sh) to exist just to typecheck this file.
@@ -134,7 +134,7 @@ export class AwsCdkTool {
 		// This playground extension only ever runs under @vscode/test-web
 		// (no desktop target), so there's no need for webshell's RAL
 		// abstraction here - streaming compile from a fetch is always right.
-		return (name: string) => WebAssembly.compileStreaming(fetch(Uri.joinPath(extensionUri, 'wasm', 'aws-cdk-preview2', name).toString()));
+		return (name: string) => WebAssembly.compileStreaming(fetch(Uri.joinPath(extensionUri, 'wasm', 'aws-cdk-wasip2', name).toString()));
 	}
 
 	private async execute(args: string[], stdio: Stdio): Promise<number> {

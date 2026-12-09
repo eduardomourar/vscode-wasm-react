@@ -2,7 +2,7 @@
 	"name": "aws-cdk-wasip2",
 	"private": true,
 	"publisher": "playground",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "The `cdk` Web Shell command: runs the real AWS CDK CLI as a wasip2 component.",
 	"engines": {
 		"vscode": "^1.88.0"

@@ -1,6 +1,6 @@
 {
 	"name": "vscode-wasm-react-cli",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"private": true,
 	"description": "Builds a static, deployable vscode-wasm-react bundle, or resolves config shared with the dev-server helper.",
 	"author": "Eduardo Rodrigues <16357187+eduardomourar@users.noreply.github.com>",

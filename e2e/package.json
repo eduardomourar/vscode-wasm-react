@@ -1,7 +1,7 @@
 {
 	"name": "e2e",
 	"private": true,
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "Playwright smoke tests: does vscode-web actually boot, via the dev server and via the built static host bundle.",
 	"license": "MIT",
 	"type": "module",

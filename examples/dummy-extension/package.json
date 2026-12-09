@@ -2,7 +2,7 @@
 	"name": "dummy-extension",
 	"private": true,
 	"publisher": "playground",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "Minimal Web Shell command example: registers `dummy`, which echoes its arguments back.",
 	"engines": {
 		"vscode": "^1.88.0"

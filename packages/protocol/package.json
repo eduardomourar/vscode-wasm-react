@@ -1,6 +1,6 @@
 {
 	"name": "vscode-wasm-react-protocol",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"private": true,
 	"description": "Shared postMessage/BroadcastChannel message types between a VscodeWasmPlayground host page and the vscode-web iframe it embeds.",
 	"author": "Eduardo Rodrigues <16357187+eduardomourar@users.noreply.github.com>",
