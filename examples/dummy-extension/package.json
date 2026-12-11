@@ -20,7 +20,7 @@
 		"build": "npm run compile && npm run esbuild"
 	},
 	"dependencies": {
-		"@vscode/webshell": "npm:@eduardomourar/vscode-webshell@0.13.0-pre.2"
+		"@vscode/webshell": "catalog:"
 	},
 	"devDependencies": {
 		"@types/node": "^22.0.0",

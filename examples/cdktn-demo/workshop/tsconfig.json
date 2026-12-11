@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    "target": "ES2018",
+    "module": "commonjs",
+    "lib": [
+      "es2018"
+    ],
+    "declaration": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": false,
+    "inlineSourceMap": true,
+    "inlineSources": true,
+    "experimentalDecorators": true,
+    "strictPropertyInitialization": false,
+    "typeRoots": [
+      "./node_modules/@types"
+    ],
+    "paths": {
+      "constructs": [
+        "./.webtypes/constructs/lib/index.d.ts"
+      ],
+      "constructs/*": [
+        "./.webtypes/constructs/*"
+      ],
+      "cdktn": [
+        "./.webtypes/cdktn/lib/index.d.ts"
+      ],
+      "cdktn/*": [
+        "./.webtypes/cdktn/*"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "cdk.out",
+    ".webtypes"
+  ]
+}

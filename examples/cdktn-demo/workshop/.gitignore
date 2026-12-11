@@ -1,0 +1,11 @@
+*.js
+*.d.ts
+node_modules
+.webtypes
+!lambda/*.js
+cdktf.out
+tcons-staging
+dist
+cdktn.tf.json
+.terraform
+*.tfstate*

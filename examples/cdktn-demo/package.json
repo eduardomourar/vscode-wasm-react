@@ -1,0 +1,13 @@
+{
+	"name": "cdktn-demo",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "node ./serve.mjs",
+		"build": "node ./build.mjs"
+	},
+	"devDependencies": {
+		"vscode-wasm-react": "workspace:*",
+		"vscode-wasm-react-cli": "workspace:*"
+	}
+}
