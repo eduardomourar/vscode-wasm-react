@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Transpiles the already-built TerraConstructs wasip2 component
-# (terraconstructs-base/tools/wasi/dist/terraconstructs.wasm - see that
+# Transpiles the already-built CDKTN wasip2 component
+# (cdk-terrain/tools/wasi/dist/cdktn.wasm - see that
 # project's README for how it's built with componentize-js) into
-# wasm/terraconstructs-wasip2, gitignored like the other components'
+# wasm/cdktn-wasip2, gitignored like the other components'
 # build output: a build artifact, not source.
 #
 # Unlike aws-cdk's own tools/@aws-cdk/wasi, this component ships no
@@ -13,14 +13,14 @@
 # `createPreview2ImportScope` host as the aws-cli/cdk components.
 set -euo pipefail
 
-SOURCE="${TERRACONSTRUCTS_WASIP2:-../../../../terraconstructs-base/tools/wasi/dist/terraconstructs.wasm}"
+SOURCE="${TERRACONSTRUCTS_WASIP2:-../../../../cdk-terrain/tools/wasi/dist/cdktn.wasm}"
 
 cd "$(dirname "$0")/.."
-rm -rf wasm/terraconstructs-wasip2
+rm -rf wasm/cdktn-wasip2
 
 npx --yes @bytecodealliance/jco@latest transpile \
 	"$SOURCE" \
-	--name terraconstructs \
+	--name cdktn \
 	--async-mode jspi \
 	--async-imports \
 		'wasi:io/poll#poll' \
@@ -36,4 +36,4 @@ npx --yes @bytecodealliance/jco@latest transpile \
 	--instantiation async \
 	--bindgen-enable-wasm-exnref \
 	--quiet \
-	-o wasm/terraconstructs-wasip2
+	-o wasm/cdktn-wasip2

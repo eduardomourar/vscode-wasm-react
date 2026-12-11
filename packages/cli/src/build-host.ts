@@ -8,7 +8,12 @@ import { pinnedVscodeBuild, type VscodeBuildRef } from './fetch-vscode-web.js';
 const require = createRequire(import.meta.url);
 
 export interface BuildHostOptions {
-	/** Output directory - produced self-contained, publishable independent of the VS Code build cache's lifetime. */
+	/**
+	 * Output directory. The VS Code build is copied in and self-contained,
+	 * but each extension under static/extensions/ is a symlink back to its
+	 * source package (see linkDir) - not portable to another machine or
+	 * CI runner until a publish step resolves those symlinks to real files.
+	 */
 	out: string;
 	/** Consumer-supplied extension(s), in addition to the generic ones this package always includes (wasm-wasi-core, webshell, ext-bootstrap, ext-memfs-bridge). */
 	extensions?: ExtensionSpec[];
@@ -18,6 +23,18 @@ export interface BuildHostOptions {
 
 async function copyDir(src: string, dest: string): Promise<void> {
 	await fs.cp(src, dest, { recursive: true });
+}
+
+/**
+ * Links `dest` to the already-built `src` directory instead of copying it -
+ * extension packages live on disk once, in their own package directory;
+ * the static bundle just needs to point `static/extensions/N` at it. Clears
+ * any existing `dest` first so rebuilds (e.g. a shrunk extension list) don't
+ * leave stale entries behind.
+ */
+async function linkDir(src: string, dest: string): Promise<void> {
+	await fs.rm(dest, { recursive: true, force: true });
+	await fs.symlink(path.resolve(src), dest, 'dir');
 }
 
 function hostAssetsDir(): string {
@@ -39,10 +56,12 @@ function extensionManifestEntries(count: number): string {
 }
 
 /**
- * Builds a self-contained, deployable static bundle: an index.html generated
- * from vscode-wasm-react-host-assets' template, coi-serviceworker.js, the
- * resolved extension list copied into static/extensions/0..N, and the pinned
- * VS Code web build copied (not symlinked) into static/build.
+ * Builds a local-use static bundle: an index.html generated from
+ * vscode-wasm-react-host-assets' template, coi-serviceworker.js, the
+ * resolved extension list symlinked into static/extensions/0..N (see
+ * linkDir - this output is not relocatable as-is; a publish step must
+ * resolve those symlinks to real files before committing/deploying), and
+ * the pinned VS Code web build copied into static/build.
  */
 export async function buildHost(options: BuildHostOptions): Promise<void> {
 	const assetsDir = hostAssetsDir();
@@ -60,7 +79,7 @@ export async function buildHost(options: BuildHostOptions): Promise<void> {
 	const staticDir = path.join(options.out, 'static');
 	const extensionsDir = path.join(staticDir, 'extensions');
 	await fs.mkdir(extensionsDir, { recursive: true });
-	await Promise.all(extensionDirs.map((dir, index) => copyDir(dir, path.join(extensionsDir, String(index)))));
+	await Promise.all(extensionDirs.map((dir, index) => linkDir(dir, path.join(extensionsDir, String(index)))));
 
 	const build = await pinnedVscodeBuild(options.cacheDir, options.build);
 	await copyDir(build.location, path.join(staticDir, 'build'));

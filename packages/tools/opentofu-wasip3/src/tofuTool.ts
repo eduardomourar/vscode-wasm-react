@@ -155,20 +155,42 @@ export class TofuTool {
 					preopens: { '/': await wasm2.preview3.loadDirectoryCapability(wasm2.createVSCodeDirectoryHandle(cwdUri)) }
 				};
 
-				// Everything except http: see class doc for why this component needs
-				// the classic (preview2) shapes almost throughout.
+				// Everything except http/clocks: see class doc for why this
+				// component needs the classic (preview2) shapes almost
+				// throughout.
 				const preview2Scope = await wasm2.preview3.createPreview2ImportScope({ cli, filesystem });
-				// Only used for its real, async `wasi:http/client`/`wasi:http/types`.
-				const httpScope = await wasm2.preview3.createImportScope({ cli, filesystem });
+				// Used for its real, async `wasi:http/client`/`wasi:http/types`,
+				// and to patch `wasi:clocks/monotonic-clock` with a real
+				// `waitFor`/`waitUntil` pair - jco's own sync-call bridge calls
+				// those on this import, which `@bytecodealliance/preview2-shim`'s
+				// clock never defines, only `@bytecodealliance/preview3-shim`'s
+				// does (confirmed directly: without this, instantiation fails
+				// with "unexpectedly undefined instance import 'waitFor'").
+				// `createPreview2ImportScope`'s own import keys are unversioned
+				// (confirmed directly: `wasi:clocks/monotonic-clock`, not
+				// `.../monotonic-clock@0.2.12`) - whatever the host's own
+				// lookup does with a component's versioned import name, it
+				// resolves against that same unversioned key, so the patch
+				// below has to target it too, not a versioned alias nobody
+				// reads. Merged rather than replaced outright: the preview3
+				// shim's clock object only adds `waitFor`/`waitUntil` - it
+				// doesn't implement `subscribeDuration`/`subscribeInstant` at
+				// all, which this component still needs from the preview2 one.
+				const preview3Scope = await wasm2.preview3.createImportScope({ cli, filesystem });
+				const monotonicClock = {
+					...(preview2Scope.imports as Record<string, unknown>)['wasi:clocks/monotonic-clock'] as object,
+					...(preview3Scope.imports as Record<string, unknown>)['wasi:clocks/monotonic-clock'] as object
+				};
 				return {
 					imports: {
 						...(preview2Scope.imports as Record<string, unknown>),
-						'wasi:http/client': (httpScope.imports as Record<string, unknown>)['wasi:http/client'],
-						'wasi:http/types': (httpScope.imports as Record<string, unknown>)['wasi:http/types']
+						'wasi:http/client': (preview3Scope.imports as Record<string, unknown>)['wasi:http/client'],
+						'wasi:http/types': (preview3Scope.imports as Record<string, unknown>)['wasi:http/types'],
+						'wasi:clocks/monotonic-clock': monotonicClock
 					},
 					dispose: async () => {
 						await preview2Scope.dispose();
-						await httpScope.dispose();
+						await preview3Scope.dispose();
 					}
 				};
 			}

@@ -4,18 +4,30 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@vscode/wasm-wasi':
+      specifier: npm:@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3
+      version: 1.0.3-pre.3
+    '@vscode/wasm-wasi-core':
+      specifier: npm:@eduardomourar/vscode-wasm-wasi-core@1.0.4-pre.3
+      version: 1.0.4-pre.3
+    '@vscode/webshell':
+      specifier: npm:@eduardomourar/vscode-webshell@0.13.0-pre.3
+      version: 0.13.0-pre.3
+
 importers:
 
   .: {}
 
   e2e:
     dependencies:
-      'vscode-wasm-react-cli':
-        specifier: workspace:*
-        version: link:../packages/cli
       vscode-wasm-react:
         specifier: workspace:*
         version: link:../packages/react
+      vscode-wasm-react-cli:
+        specifier: workspace:*
+        version: link:../packages/cli
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.0
@@ -27,6 +39,15 @@ importers:
         specifier: ^5.7.0
         version: 5.9.3
 
+  examples/cdktn-demo:
+    devDependencies:
+      vscode-wasm-react:
+        specifier: workspace:*
+        version: link:../../packages/react
+      vscode-wasm-react-cli:
+        specifier: workspace:*
+        version: link:../../packages/cli
+
   examples/dev-server-demo:
     devDependencies:
       vscode-wasm-react:
@@ -36,8 +57,8 @@ importers:
   examples/dummy-extension:
     dependencies:
       '@vscode/webshell':
-        specifier: npm:@eduardomourar/vscode-webshell@0.13.0-pre.2
-        version: '@eduardomourar/vscode-webshell@0.13.0-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -51,30 +72,30 @@ importers:
 
   examples/static-demo:
     devDependencies:
-      'vscode-wasm-react-cli':
+      vscode-wasm-react-cli:
         specifier: workspace:*
         version: link:../../packages/cli
 
   packages/cli:
     dependencies:
-      'vscode-wasm-react-host-assets':
-        specifier: workspace:*
-        version: link:../host-assets
       '@vscode/test-web':
         specifier: ^0.0.81
         version: 0.0.81(bare-buffer@3.7.4)
       '@vscode/wasm-wasi-core':
-        specifier: npm:@eduardomourar/vscode-wasm-wasi-core@1.0.4-pre.2
-        version: '@eduardomourar/vscode-wasm-wasi-core@1.0.4-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-wasm-wasi-core@1.0.4-pre.3'
       '@vscode/webshell':
-        specifier: npm:@eduardomourar/vscode-webshell@0.13.0-pre.2
-        version: '@eduardomourar/vscode-webshell@0.13.0-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
       ext-bootstrap:
         specifier: workspace:*
         version: link:../extensions/bootstrap
       ext-memfs-bridge:
         specifier: workspace:*
         version: link:../extensions/memfs-bridge
+      vscode-wasm-react-host-assets:
+        specifier: workspace:*
+        version: link:../host-assets
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -97,15 +118,6 @@ importers:
 
   packages/react:
     dependencies:
-      'vscode-wasm-react-cli':
-        specifier: workspace:*
-        version: link:../cli
-      'vscode-wasm-react-host-assets':
-        specifier: workspace:*
-        version: link:../host-assets
-      'vscode-wasm-react-protocol':
-        specifier: workspace:*
-        version: link:../protocol
       '@vscode/test-web':
         specifier: ^0.0.81
         version: 0.0.81(bare-buffer@3.7.4)
@@ -118,6 +130,15 @@ importers:
       react:
         specifier: '>=18'
         version: 19.3.1
+      vscode-wasm-react-cli:
+        specifier: workspace:*
+        version: link:../cli
+      vscode-wasm-react-host-assets:
+        specifier: workspace:*
+        version: link:../host-assets
+      vscode-wasm-react-protocol:
+        specifier: workspace:*
+        version: link:../protocol
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -132,11 +153,11 @@ importers:
   packages/tools/aws-cdk-wasip2:
     dependencies:
       '@vscode/wasm-wasi':
-        specifier: npm:@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2
-        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3'
       '@vscode/webshell':
-        specifier: npm:@eduardomourar/vscode-webshell@0.13.0-pre.2
-        version: '@eduardomourar/vscode-webshell@0.13.0-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -151,11 +172,11 @@ importers:
   packages/tools/aws-cli-wasip2:
     dependencies:
       '@vscode/wasm-wasi':
-        specifier: npm:@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2
-        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3'
       '@vscode/webshell':
-        specifier: npm:@eduardomourar/vscode-webshell@0.13.0-pre.2
-        version: '@eduardomourar/vscode-webshell@0.13.0-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -170,11 +191,30 @@ importers:
   packages/tools/aws-emulator-wasip3:
     dependencies:
       '@vscode/wasm-wasi':
-        specifier: npm:@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2
-        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3'
       '@vscode/webshell':
-        specifier: npm:@eduardomourar/vscode-webshell@0.13.0-pre.2
-        version: '@eduardomourar/vscode-webshell@0.13.0-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
+  packages/tools/cdktn-wasip2:
+    dependencies:
+      '@vscode/wasm-wasi':
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3'
+      '@vscode/webshell':
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -189,11 +229,11 @@ importers:
   packages/tools/esbuild-wasip1:
     dependencies:
       '@vscode/wasm-wasi':
-        specifier: npm:@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2
-        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3'
       '@vscode/webshell':
-        specifier: npm:@eduardomourar/vscode-webshell@0.13.0-pre.2
-        version: '@eduardomourar/vscode-webshell@0.13.0-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -208,30 +248,11 @@ importers:
   packages/tools/opentofu-wasip3:
     dependencies:
       '@vscode/wasm-wasi':
-        specifier: npm:@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2
-        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3'
       '@vscode/webshell':
-        specifier: npm:@eduardomourar/vscode-webshell@0.13.0-pre.2
-        version: '@eduardomourar/vscode-webshell@0.13.0-pre.2'
-    devDependencies:
-      '@types/node':
-        specifier: ^22.0.0
-        version: 22.20.7
-      esbuild:
-        specifier: ^0.28.2
-        version: 0.28.2
-      typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
-
-  packages/tools/terraconstructs-wasip2:
-    dependencies:
-      '@vscode/wasm-wasi':
-        specifier: npm:@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2
-        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2'
-      '@vscode/webshell':
-        specifier: npm:@eduardomourar/vscode-webshell@0.13.0-pre.2
-        version: '@eduardomourar/vscode-webshell@0.13.0-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -246,11 +267,11 @@ importers:
   packages/tools/typescript-wasip1:
     dependencies:
       '@vscode/wasm-wasi':
-        specifier: npm:@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2
-        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3'
       '@vscode/webshell':
-        specifier: npm:@eduardomourar/vscode-webshell@0.13.0-pre.2
-        version: '@eduardomourar/vscode-webshell@0.13.0-pre.2'
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -385,15 +406,15 @@ packages:
   '@bytecodealliance/preview3-shim@0.14.1':
     resolution: {integrity: sha512-rUFh6kIFQEjGbe/TwbGhQPQojOZFiXwk/qr9M21fik3CC/Kk1UJsP9OHNhcdPni6W1+P8ITx/6iJnno+me7Cig==}
 
-  '@eduardomourar/vscode-wasm-wasi-core@1.0.4-pre.2':
-    resolution: {integrity: sha512-KcyscOd62qPvVw0tOOHb3zzH9TTRoqDJt5NyW0MaS4AQD1YOroLUB2fEq0Oxlsuf7c9t3CYPMFHyTwwNxynYKQ==}
+  '@eduardomourar/vscode-wasm-wasi-core@1.0.4-pre.3':
+    resolution: {integrity: sha512-QCrs3qCnJv8fFIPBFJy94q7LXiRGKXYEvKpv2m6sA6hMgGExq1bIRLTD1Y/q0OTKTbBX3K3waM5sFOWMyVyxbw==}
 
-  '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2':
-    resolution: {integrity: sha512-TP1Tl4Q6XLQ0d4Wy9zT8BwgD9d6FG26TjPsQ3Dqe6K/ZY7qR9YIuPvOZRkh0uXWrTwVGZzdxMQ3B1Qi/Wj/09g==}
+  '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3':
+    resolution: {integrity: sha512-fuYidIlqqJv/YviiZaqtP5qnY5nMLCDdR/Uw1SOqQRzFsVn5i+OR+JYIEGuoA/iK8OI8m+77MScTkc+8qiAZnA==}
     engines: {node: '>=20.9.0', vscode: ^1.88.0}
 
-  '@eduardomourar/vscode-webshell@0.13.0-pre.2':
-    resolution: {integrity: sha512-JIGfAwjTBlx9Hae5Ft9Yz9AHC+a9GTma4P7Az35H/BluJWAEJSgXhqBD/3ZMjZc0AeHn769aWtx+OreR7P2+0A==}
+  '@eduardomourar/vscode-webshell@0.13.0-pre.3':
+    resolution: {integrity: sha512-iXeYKlu1Tr3C0RlBmUGFDwp1JDSnpISmUCxf2RXhleU+HEEPWRyE5nesH6lef6CTeQy5RDSXS87DnOztWSqeWA==}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -1109,18 +1130,18 @@ snapshots:
       '@bytecodealliance/jco-node-fs': 0.3.2
       '@bytecodealliance/preview2-shim': 0.31.1
 
-  '@eduardomourar/vscode-wasm-wasi-core@1.0.4-pre.2':
+  '@eduardomourar/vscode-wasm-wasi-core@1.0.4-pre.3':
     dependencies:
       '@bytecodealliance/preview2-shim': 0.32.0
       '@bytecodealliance/preview3-shim': 0.14.1
 
-  '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2':
+  '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3':
     dependencies:
       semver: 7.8.6
 
-  '@eduardomourar/vscode-webshell@0.13.0-pre.2':
+  '@eduardomourar/vscode-webshell@0.13.0-pre.3':
     dependencies:
-      '@eduardomourar/vscode-wasm-wasi': 1.0.3-pre.2
+      '@eduardomourar/vscode-wasm-wasi': 1.0.3-pre.3
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true

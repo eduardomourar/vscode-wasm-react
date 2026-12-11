@@ -123,7 +123,7 @@ export class AwsCdkTool {
 			const uri = Uri.joinPath(this.context.extensionUri, 'wasm', 'aws-cdk-wasip2', 'aws-cdk.js');
 			// A template, not a literal. This avoids tsc requiring the
 			// generated module (gitignored, built on demand - see
-			// bin/build-cdk-preview2.sh) to exist just to typecheck this file.
+			// bin/build-aws-cdk-wasip2.sh) to exist just to typecheck this file.
 			this.component = import(`${uri.toString()}`);
 		}
 		return this.component;

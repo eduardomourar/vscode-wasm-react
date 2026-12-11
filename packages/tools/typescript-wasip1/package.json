@@ -3,7 +3,7 @@
 	"private": true,
 	"publisher": "playground",
 	"version": "0.1.0",
-	"description": "The `tsc` Web Shell command: runs Microsoft's experimental wasip1 build of the TypeScript compiler. Exports its `run()` for `playground.terraconstructs-wasip2` to drive directly.",
+	"description": "The `tsc` Web Shell command: runs Microsoft's experimental wasip1 build of the TypeScript compiler. Exports its `run()` for `playground.cdktn-wasip2` to drive directly.",
 	"engines": {
 		"vscode": "^1.88.0"
 	},
@@ -18,11 +18,11 @@
 		"compile": "tsc -b tsconfig.json",
 		"esbuild": "node ./bin/esbuild.js",
 		"build": "npm run compile && npm run esbuild",
-		"build:tsc": "bash ./bin/build-tsc-preview1.sh"
+		"build:tsc": "bash ./bin/build-typescript-wasip1.sh"
 	},
 	"dependencies": {
-		"@vscode/wasm-wasi": "npm:@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2",
-		"@vscode/webshell": "npm:@eduardomourar/vscode-webshell@0.13.0-pre.2"
+		"@vscode/wasm-wasi": "catalog:",
+		"@vscode/webshell": "catalog:"
 	},
 	"devDependencies": {
 		"@types/node": "^22.0.0",

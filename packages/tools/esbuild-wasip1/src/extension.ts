@@ -4,7 +4,7 @@ import { WebShell } from '@vscode/webshell/client';
 
 import { EsbuildTool } from './esbuildTool';
 
-/** Cross-extension API - `playground.terraconstructs-wasip2` bundles a real app's compiled entry point directly, via `extensionDependencies` + `vscode.extensions.getExtension('playground.esbuild-wasip1').exports`. */
+/** Cross-extension API - `playground.cdktn-wasip2` bundles a real app's compiled entry point directly, via `extensionDependencies` + `vscode.extensions.getExtension('playground.esbuild-wasip1').exports`. */
 export interface EsbuildWasiApi {
 	run: EsbuildTool['run'];
 }

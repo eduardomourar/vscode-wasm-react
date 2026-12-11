@@ -9,7 +9,7 @@ interface AwsEmulatorApi {
 	loadEmulator(): Promise<void>;
 }
 
-/** Cross-extension API - `playground.terraconstructs-wasip2` drives `tofu init`/`apply`/`plan`/`destroy` directly, via `extensionDependencies` + `vscode.extensions.getExtension('playground.opentofu-wasip3').exports`. */
+/** Cross-extension API - `playground.cdktn-wasip2` drives `tofu init`/`apply`/`plan`/`destroy` directly, via `extensionDependencies` + `vscode.extensions.getExtension('playground.opentofu-wasip3').exports`. */
 export interface OpentofuApi {
 	run: TofuTool['run'];
 }

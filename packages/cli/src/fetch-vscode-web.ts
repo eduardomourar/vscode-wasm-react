@@ -16,7 +16,7 @@ const DEFAULT_CACHE_DIR = path.join(os.homedir(), '.cache', 'vscode-wasm-react')
 /**
  * Fetches (or reuses an already-cached) VS Code web build, pinned by default
  * to the commit this package is built against (see pinned-build.json - the
- * same commit `aws-cdk`'s `serve.mjs` prototype and `terraconstructs-website`'s
+ * same commit `aws-cdk`'s `serve.mjs` prototype and `cdktn-website`'s
  * current vendored snapshot already happen to agree on, so day-one output
  * matches the known-good build both sites run today).
  *

@@ -16,8 +16,8 @@ import { writeTo } from '@vscode/webshell/stdio';
  *
  * `cdktnTool.ts`'s dynamic-app path drives this directly (not through the
  * webshell command table) to bundle a real app's compiled JS entry point
- * before handing the bundle source to the terraconstructs component's own
- * `synthesizeApp` export - marking `cdktn`/`constructs`/`terraconstructs`/
+ * before handing the bundle source to the cdktn component's own
+ * `synthesizeApp` export - marking `cdktn`/`constructs`/`cdktn`/
  * third-party construct libraries `--external` so the bundle only contains
  * the app's own code, matching what that component's own statically-linked
  * copies (or vendored manifest, for third-party libraries) already provide.

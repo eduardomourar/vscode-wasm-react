@@ -13,7 +13,7 @@
 # opentofu/agents/wasip3-component-real-tofu.md first.
 set -euo pipefail
 
-SOURCE="${OPENTOFU_WASIP3:--../../../../opentofu/dist/opentofu-wasip3.wasm}"
+SOURCE="${OPENTOFU_WASIP3:-../../../../opentofu/dist/opentofu-wasip3.wasm}"
 
 if [ ! -f "$SOURCE" ]; then
 	echo "error: $SOURCE not found - rebuild it following opentofu/agents/wasip3-component-real-tofu.md, or set TOFU_WASIP3_WASM" >&2

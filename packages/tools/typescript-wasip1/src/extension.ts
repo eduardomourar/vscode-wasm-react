@@ -4,7 +4,7 @@ import { WebShell } from '@vscode/webshell/client';
 
 import { TscTool } from './tscTool';
 
-/** Cross-extension API - `playground.terraconstructs-wasip2` compiles a real app's TypeScript entry point directly, via `extensionDependencies` + `vscode.extensions.getExtension('playground.typescript-wasip1').exports`. */
+/** Cross-extension API - `playground.cdktn-wasip2` compiles a real app's TypeScript entry point directly, via `extensionDependencies` + `vscode.extensions.getExtension('playground.typescript-wasip1').exports`. */
 export interface TypescriptWasiApi {
 	run: TscTool['run'];
 }

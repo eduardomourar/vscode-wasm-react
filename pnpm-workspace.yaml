@@ -1,13 +1,17 @@
 packages:
-  - 'packages/*'
-  - 'packages/extensions/*'
-  - 'packages/tools/*'
-  - 'examples/*'
-  - 'e2e'
+  - "packages/*"
+  - "packages/extensions/*"
+  - "packages/tools/*"
+  - "examples/*"
+  - "e2e"
 allowBuilds:
-  '@playwright/browser-chromium': false
-  'esbuild': true
+  "@playwright/browser-chromium": false
+  "esbuild": true
+catalog:
+  "@vscode/wasm-wasi-core": "npm:@eduardomourar/vscode-wasm-wasi-core@1.0.4-pre.3"
+  "@vscode/wasm-wasi": "npm:@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3"
+  "@vscode/webshell": "npm:@eduardomourar/vscode-webshell@0.13.0-pre.3"
 minimumReleaseAgeExclude:
-  - '@eduardomourar/vscode-wasm-wasi-core@1.0.4-pre.2'
-  - '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.2'
-  - '@eduardomourar/vscode-webshell@0.13.0-pre.2'
+  - "@eduardomourar/vscode-wasm-wasi-core@1.0.4-pre.3"
+  - "@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3"
+  - "@eduardomourar/vscode-webshell@0.13.0-pre.3"

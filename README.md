@@ -55,7 +55,7 @@ exercise it against real ones, not published packages:
   a consumer extension.
 - `packages/tools/*` - real WASI/WASM CLI tools wired up as Web Shell
   commands: `aws-cdk-wasip2`, `aws-cli-wasip2`, `aws-emulator-wasip3`,
-  `esbuild-wasip1`, `opentofu-wasip3`, `terraconstructs-wasip2`,
+  `esbuild-wasip1`, `opentofu-wasip3`, `cdktn-wasip2`,
   `typescript-wasip1` - the suffix names the WASI version each one runs.
 - `e2e/` - Playwright smoke tests that boot `vscode-web` through both the
   dev server and the static bundle.
