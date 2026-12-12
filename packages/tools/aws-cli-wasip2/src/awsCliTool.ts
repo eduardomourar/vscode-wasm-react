@@ -28,10 +28,13 @@ const AWS_CLI_VERSION = 'aws-cli-wasm 0.0.1';
  * `www/aws-cli/src/index-browser.ts` and `wasi-engine/src/main.rs`.
  */
 const SERVICES = new Set([
-	'apigatewayv2', 'athena', 'cloudfront', 'cloudtrail', 'cloudwatch', 'cognito-idp',
-	'configservice', 'dynamodb', 'ec2', 'ecs', 'efs', 'eks', 'elasticache', 'elbv2',
-	'events', 'glacier', 'iam', 'kms', 'lambda', 'logs', 'rds', 'redshift', 'route53',
-	's3', 'secretsmanager', 'sns', 'sqs', 'ssm', 'sts',
+	'acm', 'apigateway', 'apigatewayv2', 'appconfig', 'application-autoscaling',
+	'athena', 'cloudformation', 'cloudfront', 'cloudtrail', 'cloudwatch', 'codebuild',
+	'cognito-idp', 'configservice', 'dsql', 'dynamodb', 'ec2', 'ecr', 'ecs', 'efs',
+	'eks', 'elasticache', 'elbv2', 'events', 'glacier', 'iam', 'kinesis', 'kms',
+	'lambda', 'logs', 'opensearch', 'payment-cryptography', 'rds', 'redshift',
+	'route53', 's3', 'sagemaker', 'scheduler', 'secretsmanager', 'ses', 'sns', 'sqs',
+	'ssm', 'stepfunctions', 'sts',
 ]);
 
 const topLevelHelp = (): string =>
