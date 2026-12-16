@@ -11,15 +11,25 @@
 # cdktn-wasip2/bin/build-cdktn-wasip2.sh uses, since this component is run
 # through the same `wasm2.preview3.runPreview2Component`/
 # `createPreview2ImportScope` host as the aws-cli/cdktn components.
+#
+# Transpiled via tools/transpile, not `npx jco transpile` - see
+# opentofu-wasip3/bin/build-opentofu-wasip3.sh for why, and for what that
+# native binary doesn't produce (no `.d.ts`/types) that this script's
+# previous `npx jco` invocation did.
 set -euo pipefail
 
 SOURCE="${AWS_CDK_WASIP2:-../../../../aws-cdk/tools/@aws-cdk/wasi/dist/aws-cdk.wasm}"
 
-cd "$(dirname "$0")/.."
+script_dir="$(cd "$(dirname "$0")" && pwd)"
+repo_root="$(cd "$script_dir/../../../.." && pwd)"
+TRANSPILE_DIR="${TRANSPILE_DIR:-$repo_root/tools/transpile}"
+
+cd "$script_dir/.."
 rm -rf wasm/aws-cdk-wasip2
 
-npx --yes @bytecodealliance/jco@latest transpile \
-	"$SOURCE" \
+(cd "$TRANSPILE_DIR" && cargo build --release)
+"$TRANSPILE_DIR/target/release/transpile" \
+	"$SOURCE" wasm/aws-cdk-wasip2 \
 	--name aws-cdk \
 	--async-mode jspi \
 	--async-imports \
@@ -35,5 +45,4 @@ npx --yes @bytecodealliance/jco@latest transpile \
 	--async-imports-may-return-sync \
 	--instantiation async \
 	--bindgen-enable-wasm-exnref \
-	--quiet \
-	-o wasm/aws-cdk-wasip2
+	--quiet

@@ -17,3 +17,8 @@ lib/
 test-results/
 playwright-report/
 playwright/.cache/
+
+# Publish script staging dirs for "pnpm pack"/"pnpm publish" -
+# nested inside packages/*, packages/extensions/*, packages/tools/* on purpose
+# (see that script's stagingDir() for why), removed again unless --keep is passed.
+_pnpm-publish-tmp-*/

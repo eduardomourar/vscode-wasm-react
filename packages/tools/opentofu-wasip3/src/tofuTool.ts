@@ -37,17 +37,20 @@ function emulatorEnvironment(emulatorEndpoint: string): Record<string, string> {
 /**
  * Runs the real OpenTofu CLI, compiled as a genuine WASI Preview 3
  * component (`componentize-go`, not `wasip1` core module - see
- * `opentofu/agents/wasip3-component-real-tofu.md` for how it was built;
- * bin/build-opentofu-wasip3.sh just vendors the already-built artifact,
- * since rebuilding it needs a non-upstream patched Go toolchain).
+ * `opentofu/agents/wasip3-component-real-tofu.md` for how that's built
+ * at all). bin/build-opentofu-wasip3.sh builds this component from
+ * source and composes it (via `wac compose`, not `wac plug` - see that
+ * script's own comment for why) together with `opentofu/components/
+ * aws-provider`, a separate WASI component built from the same repo -
+ * not vendored, not in-process, a real Component Model-linked
+ * dependency, which is the WASI equivalent of OpenTofu's real
+ * provider-execution model (separate OS processes via `go-plugin`).
  *
  * `plan`/`apply`/`destroy`/`refresh`/`import` are the only subcommands
- * that reach the built-in `aws` provider's real S3 calls; everything
- * else runs fully offline. OpenTofu's real provider-execution model
- * (separate OS processes via `go-plugin`) has no WASI equivalent, so
- * only this component's built-in, in-process `aws`/`local`/`inmem`
- * providers are usable here - a real `terraform-provider-aws` plugin
- * can't run inside this sandbox at all.
+ * that reach the `aws` provider component's real S3 calls; everything
+ * else runs fully offline. Only providers with their own WASI component
+ * (today: `aws`) are usable here at all - a real `terraform-provider-aws`
+ * plugin (a native OS process over gRPC) can't run inside this sandbox.
  *
  * `componentize-go`'s async toolchain pins nearly all of `wasi:cli`/
  * `wasi:clocks`/`wasi:io`/`wasi:filesystem` to their classic WASI 0.2.x

@@ -1,0 +1,12 @@
+[package]
+name = "transpile"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "transpile"
+path = "src/main.rs"
+
+[dependencies]
+js-component-bindgen = "2"
