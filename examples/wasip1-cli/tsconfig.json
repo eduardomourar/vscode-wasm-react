@@ -1,0 +1,29 @@
+{
+	"compilerOptions": {
+		"types": [
+			"vscode"
+		],
+		"typeRoots": [
+			"../../../vscode-wasm/webshell/node_modules/@types"
+		],
+		"module": "Preserve",
+		"moduleResolution": "bundler",
+		"target": "es2024",
+		"lib": [
+			"webworker",
+			"es2024"
+		],
+		"rootDir": "src",
+		"strict": true,
+		"noImplicitAny": true,
+		"noImplicitReturns": true,
+		"noImplicitThis": true,
+		"sourceMap": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"outDir": "lib"
+	},
+	"include": [
+		"src"
+	]
+}

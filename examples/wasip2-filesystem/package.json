@@ -1,0 +1,34 @@
+{
+	"name": "example-wasip2",
+	"private": true,
+	"publisher": "playground",
+	"version": "0.1.0",
+	"description": "The `report` Web Shell command: a WASI Preview 2 component using wasi:filesystem, then driving the wasip1 and wasip3 examples through their extension APIs.",
+	"engines": {
+		"vscode": "^1.88.0"
+	},
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"extensionDependencies": [
+		"ms-vscode.webshell",
+		"playground.example-wasip1",
+		"playground.example-wasip3"
+	],
+	"browser": "./dist/extension.js",
+	"scripts": {
+		"compile": "tsc -b tsconfig.json",
+		"esbuild": "node ./bin/esbuild.js",
+		"build": "npm run compile && npm run esbuild",
+		"build:wasm": "bash ./bin/build-wasm.sh"
+	},
+	"dependencies": {
+		"@vscode/wasm-wasi": "catalog:",
+		"@vscode/webshell": "catalog:"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"esbuild": "^0.28.2",
+		"typescript": "^5.7.0"
+	}
+}

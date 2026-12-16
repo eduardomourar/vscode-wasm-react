@@ -76,6 +76,69 @@ importers:
         specifier: workspace:*
         version: link:../../packages/cli
 
+  examples/wasi-versions-demo:
+    devDependencies:
+      vscode-wasm-react:
+        specifier: workspace:*
+        version: link:../../packages/react
+
+  examples/wasip1-cli:
+    dependencies:
+      '@vscode/wasm-wasi':
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3'
+      '@vscode/webshell':
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
+  examples/wasip2-filesystem:
+    dependencies:
+      '@vscode/wasm-wasi':
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3'
+      '@vscode/webshell':
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
+  examples/wasip3-http:
+    dependencies:
+      '@vscode/wasm-wasi':
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3'
+      '@vscode/webshell':
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
   packages/cli:
     dependencies:
       '@vscode/test-web':
@@ -208,6 +271,25 @@ importers:
         version: 5.9.3
 
   packages/tools/cdktn-wasip2:
+    dependencies:
+      '@vscode/wasm-wasi':
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-wasm-wasi@1.0.3-pre.3'
+      '@vscode/webshell':
+        specifier: 'catalog:'
+        version: '@eduardomourar/vscode-webshell@0.13.0-pre.3'
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
+  packages/tools/curl-mock:
     dependencies:
       '@vscode/wasm-wasi':
         specifier: 'catalog:'

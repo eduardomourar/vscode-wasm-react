@@ -1,0 +1,32 @@
+{
+	"name": "example-wasip3",
+	"private": true,
+	"publisher": "playground",
+	"version": "0.1.0",
+	"description": "The `message` Web Shell command: a WASI Preview 3 component doing concurrent async wasi:http requests against an in-browser mock endpoint. Exports the endpoint and `run()` for other extensions.",
+	"engines": {
+		"vscode": "^1.88.0"
+	},
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"extensionDependencies": [
+		"ms-vscode.webshell"
+	],
+	"browser": "./dist/extension.js",
+	"scripts": {
+		"compile": "tsc -b tsconfig.json",
+		"esbuild": "node ./bin/esbuild.js",
+		"build": "npm run compile && npm run esbuild",
+		"build:wasm": "bash ./bin/build-wasm.sh"
+	},
+	"dependencies": {
+		"@vscode/wasm-wasi": "catalog:",
+		"@vscode/webshell": "catalog:"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"esbuild": "^0.28.2",
+		"typescript": "^5.7.0"
+	}
+}

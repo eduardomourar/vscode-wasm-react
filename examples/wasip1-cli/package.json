@@ -1,0 +1,32 @@
+{
+	"name": "example-wasip1",
+	"private": true,
+	"publisher": "playground",
+	"version": "0.1.0",
+	"description": "The `wordcount` Web Shell command: a WASI Preview 1 command driven through @vscode/wasm-wasi/v1. Exports its `run()` for other extensions.",
+	"engines": {
+		"vscode": "^1.88.0"
+	},
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"extensionDependencies": [
+		"ms-vscode.webshell"
+	],
+	"browser": "./dist/extension.js",
+	"scripts": {
+		"compile": "tsc -b tsconfig.json",
+		"esbuild": "node ./bin/esbuild.js",
+		"build": "npm run compile && npm run esbuild",
+		"build:wasm": "bash ./bin/build-wasm.sh"
+	},
+	"dependencies": {
+		"@vscode/wasm-wasi": "catalog:",
+		"@vscode/webshell": "catalog:"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"esbuild": "^0.28.2",
+		"typescript": "^5.7.0"
+	}
+}
