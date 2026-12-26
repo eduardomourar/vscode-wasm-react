@@ -1,0 +1,55 @@
+{
+	"name": "webshell",
+	"private": "true",
+	"publisher": "ms-vscode",
+	"version": "0.13.0",
+	"displayName": "Experimental - A shell for VS Code Web",
+	"description": "A shell for VS Code for the Web - allows executing commands like ls, cat, ...",
+	"author": "MS",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/microsoft/vscode-wasm.git"
+	},
+	"bugs": {
+		"url": "https://github.com/microsoft/vscode-wasm/issues"
+	},
+	"homepage": "https://github.com/microsoft/vscode-wasm/blob/main/webshell/README.md",
+	"keywords": [
+		"vscode",
+		"wasm",
+		"wasi",
+		"shell"
+	],
+	"engines": {
+		"vscode": "^1.88.0"
+	},
+	"extensionDependencies": [
+		"ms-vscode.wasm-wasi-core"
+	],
+	"main": "./dist/desktop/extension.js",
+	"browser": "./dist/web/extension.js",
+	"exports": {
+		"./client": {
+			"types": "./dist/client.d.ts",
+			"default": "./dist/client.js"
+		},
+		"./stdio": {
+			"types": "./dist/stdio.d.ts",
+			"default": "./dist/stdio.js"
+		}
+	},
+	"activationEvents": [],
+	"contributes": {
+		"commands": [
+			{
+				"command": "ms-vscode.webshell.create",
+				"category": "Terminal",
+				"title": "Create New Web Shell"
+			}
+		]
+	},
+	"dependencies": {
+		"@eduardomourar/vscode-wasm-wasi": "1.0.3-pre.3"
+	}
+}
