@@ -1,6 +1,0 @@
-node_modules/
-dist/
-workshop/cdktf.out/
-workshop/tcons-staging/
-workshop/.terraform/
-workshop/.webtypes/
