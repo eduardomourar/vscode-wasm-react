@@ -1,0 +1,34 @@
+{
+	"name": "wasm-wasi-core",
+	"private": "true",
+	"publisher": "ms-vscode",
+	"version": "1.0.4",
+	"displayName": "WASI based WebAssembly Execution Engine",
+	"description": "Executes WebAssemblies compiled to WASI Preview 1 on top of the VS Code API.",
+	"author": "MS",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/microsoft/vscode-wasm.git"
+	},
+	"bugs": {
+		"url": "https://github.com/microsoft/vscode-wasm/issues"
+	},
+	"homepage": "https://github.com/microsoft/vscode-wasm/blob/main/wasm-wasi-core/README.md",
+	"keywords": [
+		"vscode",
+		"webassembly",
+		"wasm",
+		"wasi"
+	],
+	"engines": {
+		"vscode": "^1.88.0"
+	},
+	"main": "./dist/desktop/extension.js",
+	"browser": "./dist/web/extension.js",
+	"activationEvents": [],
+	"dependencies": {
+		"@bytecodealliance/preview2-shim": "file:../../jco/packages/preview2-shim",
+		"@bytecodealliance/preview3-shim": "0.14.1"
+	}
+}
